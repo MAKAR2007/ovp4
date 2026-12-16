@@ -6,12 +6,12 @@
 <title>ОВП-4: ответы и практика</title>
 <meta name="claude:search" content="Справочник к зачёту ОВП-4: все вопросы теста с правильными ответами и мгновенным поиском, разбор девяти практических заданий с образцами и распознавание вопроса по скриншоту. Три вкладки: теория, практика, фото. Похож на шпаргалку-поисковик.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecee);--mut:light-dark(#5d646d,#9aa6ab);--line:light-dark(#dfe3e6,#24313a);--soft:light-dark(#f2f6f6,#132126);--acc:light-dark(#0b5d63,#4fb3b9);--accbg:light-dark(#e3f1f1,#123236);--warn:light-dark(#8a4b00,#f0b46a);--warnbg:light-dark(#fff4e0,#30230f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#eef1f4;--card:#fff;--hd:#f0f0f0;--ink:#333;--mut:#777;--line:#dfe3e8;--soft:#f6f7f9;--acc:#3a7bd5;--acc2:#2f6bc0;--accbg:#eaf2fc;--ok:#3c763d;--okbg:#dff0d8;--warn:#8a6d3b;--warnbg:#fcf8e3}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.15;margin:0}
 button,input{font:inherit;color:inherit}
 .scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:150px}
@@ -23,32 +23,44 @@ button,input{font:inherit;color:inherit}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff}
+header{position:sticky;top:0;z-index:5;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.06)}
 header .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
-header h1{font-size:20px;font-weight:700;flex:none}
+header h1{font-size:20px;font-weight:700;flex:none;color:var(--acc)}
 nav.tabs{display:flex;gap:6px;margin-left:auto}
-nav.tabs a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;min-height:44px;display:flex;align-items:center}
-nav.tabs a[aria-current=page]{background:#fff;color:#0b5d63}
+nav.tabs a{color:var(--acc);text-decoration:none;padding:9px 16px;border-radius:4px;font-weight:500;min-height:44px;display:flex;align-items:center;border:1px solid transparent}
+nav.tabs a[aria-current=page]{background:var(--acc);color:#fff}
 </style>
 <header><div class="wrap"><h1>ОВП-4</h1><nav class="tabs"><a href="#teoriya" id="tT">Теория</a><a href="#praktika" id="tP">Практика</a><a href="#foto" id="tF">Фото</a></nav></div></header>
 
 <style>
-#teoriya .bar{position:sticky;top:64px;z-index:4;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
-#q{width:100%;font-size:18px;padding:12px 14px;min-height:50px;border:2px solid var(--acc);border-radius:10px;background:var(--bg)}
+#teoriya .bar{position:sticky;top:64px;z-index:4;background:var(--bg);padding:12px 0 8px}
+#q{width:100%;font-size:17px;padding:11px 14px;min-height:48px;border:1px solid #c9ced6;border-radius:4px;background:#fff}#q:focus{border-color:var(--acc);outline:0;box-shadow:0 0 0 3px #3a7bd533}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
 #blocks{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}#blocks .chip{flex:none}
-.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;min-height:40px;font-size:15px;cursor:pointer}
+.chip{border:1px solid var(--line);background:#fff;border-radius:4px;padding:7px 13px;min-height:40px;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-a.photo{margin-left:auto;background:var(--accbg);color:var(--acc);font-weight:600;text-decoration:none;padding:9px 14px;border-radius:999px}
+a.photo{margin-left:auto;background:var(--acc);color:#fff;font-weight:500;text-decoration:none;padding:9px 14px;border-radius:4px}
 #cnt{color:var(--mut);font-size:14px}
-.card{border-bottom:1px solid var(--line);padding:14px 0}
-.card .meta{font-size:13px;color:var(--mut)}
-.card .qq{font-weight:600;margin:2px 0 8px}
-.ans{background:var(--accbg);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px}
-.ans ul,.ans ol{margin:0;padding-left:20px}
-.ans .lb{font-size:13px;color:var(--acc);font-weight:700}
-.note{font-size:14px;color:var(--warn);background:var(--warnbg);padding:6px 10px;border-radius:6px;margin-top:6px}
-mark{background:light-dark(#fff1a8,#5a4d00);color:inherit;border-radius:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:14px 0;overflow:hidden}
+.card .meta{background:var(--hd);padding:8px 14px;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);font-style:italic}
+.card .meta .num{flex:none;min-width:28px;height:28px;border-radius:14px;background:#fff;color:var(--ink);font-style:normal;font-weight:700;display:grid;place-items:center;padding:0 6px;font-size:13px}
+.card .qq{font-weight:700;padding:14px 16px 4px;font-size:16px}
+.card .sub{padding:0 16px;font-size:13px;color:var(--mut)}
+.ans{padding:6px 10px 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:8px 8px;border-radius:4px}
+.opt.ok{background:var(--okbg)}
+.opt i{flex:none;width:20px;height:20px;border:2px solid #9aa3ad;margin-top:1px;position:relative}
+.opt i.cb{border-radius:3px}.opt i.rb{border-radius:50%}
+.opt.ok i{border-color:var(--ok);background:var(--ok)}
+.opt.ok i.cb::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.opt.ok i.rb::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+.opt.ok span{font-weight:500}
+.tx{margin:6px 8px;border:1px solid #c9ced6;border-radius:4px;padding:9px 12px;background:var(--okbg);font-weight:500}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mt b{font-weight:500;border:1px solid #c9ced6;border-radius:4px;padding:7px 10px;background:var(--okbg)}
+.lb{font-size:13px;color:var(--mut);padding:0 8px 2px}
+.note{font-size:14px;color:var(--warn);background:var(--warnbg);padding:8px 16px;border-top:1px solid #faebcc}
+
 </style>
 <main id="teoriya" class="wrap">
  <div class="bar">
@@ -61,17 +73,17 @@ mark{background:light-dark(#fff1a8,#5a4d00);color:inherit;border-radius:2px}
 
 <style>
 #foto{display:none;padding-top:14px}
-.drop{display:block;position:relative;border:2px dashed var(--acc);border-radius:14px;padding:26px 16px;text-align:center;background:var(--accbg);cursor:pointer}
+.drop{display:block;position:relative;border:2px dashed var(--acc);border-radius:6px;padding:26px 16px;text-align:center;background:#fff;cursor:pointer}
 .drop.over{background:var(--soft)}
 .drop b{display:block;font-size:21px;color:var(--acc)}.drop span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
-.drop kbd{font:600 14px Inter,system-ui,sans-serif;border:1px solid var(--acc);border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--acc)}
+.drop kbd{font:500 14px Roboto,Arial,sans-serif;border:1px solid var(--acc);border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--acc)}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 #st{font-size:15px;color:var(--mut);min-height:24px;margin-top:10px}
-.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.prog{height:8px;background:#dfe3e8;border-radius:4px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:var(--acc)}
 #prev{max-width:100%;max-height:220px;border-radius:8px;display:none;margin:8px 0}
-#fres .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}#fres .card.top{border:2px solid var(--acc)}
-#txt{width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:15px}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+#fres .card.top{border:2px solid var(--acc)}
+#txt{width:100%;min-height:90px;border:1px solid #c9ced6;border-radius:4px;padding:10px;background:var(--bg);font-size:15px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:4px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
 #foto h2{font-size:18px;margin:18px 0 4px}
 </style>
 <main id="foto" class="wrap">
@@ -88,22 +100,22 @@ mark{background:light-dark(#fff1a8,#5a4d00);color:inherit;border-radius:2px}
 
 <style>
 #praktika{display:none}
-#praktika .pnav{position:sticky;top:64px;z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
-#praktika .pnav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:15px;min-height:40px;display:flex;align-items:center}
+#praktika .pnav{position:sticky;top:64px;z-index:4;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+#praktika .pnav a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:14px;min-height:40px;display:flex;align-items:center}
 #praktika .pnav a b{color:var(--acc);margin-right:6px}
-#praktika section{padding:22px 0;border-bottom:4px solid var(--soft)}
-#praktika h2{font-size:28px;margin-bottom:6px}
+#praktika section{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 18px 20px;margin:14px 0}
+#praktika h2{font-size:22px;margin:-18px -18px 12px;padding:12px 18px;background:var(--hd);border-bottom:1px solid var(--line)}
 #praktika h2 small{display:block;font-size:15px;color:var(--mut);font-weight:400;margin-top:6px}
 #praktika h3{font-size:19px;margin:18px 0 6px;color:var(--acc)}
 #praktika table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
 #praktika th,#praktika td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-#praktika th{background:var(--soft)}
-.key{background:var(--accbg);border-radius:8px;padding:10px 14px;font-weight:600}
-.doc{white-space:pre-wrap;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.45;border:1px solid var(--line);border-radius:8px;padding:14px;background:light-dark(#fff,#111a1d);margin:6px 0}
-details{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:var(--soft)}
+#praktika th{background:var(--hd)}
+.key{background:var(--accbg);border:1px solid #c6dbf5;border-radius:4px;padding:10px 14px;font-weight:500}
+.doc{white-space:pre-wrap;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.45;border:1px solid var(--line);border-radius:4px;padding:14px;background:#fff;margin:6px 0}
+details{border:1px solid var(--line);border-radius:4px;margin:10px 0;background:var(--hd)}
 summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
-details>div{padding:0 14px 12px;background:var(--bg)}
-.copy{border:1px solid var(--acc);color:var(--acc);background:var(--bg);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
+details>div{padding:10px 14px 12px;background:#fff}
+.copy{border:1px solid var(--acc);color:var(--acc);background:#fff;border-radius:4px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
 @media(max-width:600px){#praktika table{font-size:13px}#praktika h2{font-size:24px}header h1{font-size:16px}nav.tabs{gap:2px}nav.tabs a{padding:8px 10px;font-size:15px}}
 </style>
 <main id="praktika" class="wrap">
@@ -122,15 +134,6 @@ details>div{padding:0 14px 12px;background:var(--bg)}
 <tr><td>неудовлетворительно</td><td>всё остальное</td></tr></table>
 <h3>Шаги</h3>
 <ol><li>Посчитай: всего оценок, сколько «отл», «хор», «уд», «неуд».</li><li>Проверь «отлично», потом «хорошо», потом «удовлетворительно».</li><li>Запиши расчёт одной фразой и ответ.</li></ol>
-<h3>Все типовые случаи</h3>
-<div class="scroll"><table><tr><th>Оценки</th><th>Почему</th><th>Ответ</th></tr>
-<tr><td>5 5 4 4</td><td>«отл» 50%, остальные «хор»</td><td>отлично</td></tr>
-<tr><td>5 4 4 4</td><td>«отл» 25% — мало; «уд» и «неуд» нет</td><td>хорошо</td></tr>
-<tr><td>5 5 4 3</td><td>есть «уд» → не «отл»; «отл»+«хор» 75%</td><td>хорошо</td></tr>
-<tr><td>5 4 3 3</td><td>«отл»+«хор» 50%, остальные «уд»</td><td>хорошо</td></tr>
-<tr><td>4 3 3 3</td><td>«отл»+«хор» 25% — мало; положительных 100%</td><td>удовлетворительно</td></tr>
-<tr><td>5 5 5 2</td><td>есть «неуд» → максимум «уд»; положительных 75%</td><td>удовлетворительно</td></tr>
-<tr><td>5 3 2 2</td><td>положительных 50% &lt; 70%</td><td>неудовлетворительно</td></tr></table></div>
 <h3>Образец ответа</h3>
 <div class="doc">Оценок — 4: «отлично» — 1, «хорошо» — 1, «удовлетворительно» — 1, «неудовлетворительно» — 1. Есть оценка «неудовлетворительно», поэтому «отлично» и «хорошо» невозможны. Положительных оценок 3 из 4 (75%), это не менее 70%. Индивидуальная оценка по боевой подготовке — «удовлетворительно».</div>
 </section>
@@ -144,16 +147,6 @@ details>div{padding:0 14px 12px;background:var(--bg)}
 <tr><td>хорошо</td><td>≥ 80%</td><td>«отл»+«хор» ≥ 50%</td></tr>
 <tr><td>удовлетворительно</td><td>≥ 70%</td><td>—</td></tr>
 <tr><td>неудовлетворительно</td><td>&lt; 70%</td><td>—</td></tr></table>
-<h3>Быстро: сколько «неуд» допустимо</h3>
-<table><tr><th>Людей</th><th>для «отл»</th><th>для «хор»</th><th>для «уд»</th></tr>
-<tr><td>6</td><td>0</td><td>1</td><td>1</td></tr><tr><td>7</td><td>0</td><td>1</td><td>2</td></tr><tr><td>8</td><td>0</td><td>1</td><td>2</td></tr><tr><td>9</td><td>0</td><td>1</td><td>2</td></tr><tr><td>10</td><td>1</td><td>2</td><td>3</td></tr></table>
-<h3>Примеры</h3>
-<div class="scroll"><table><tr><th>Оценки</th><th>Решение</th><th>Ответ</th></tr>
-<tr><td>10 чел.: отл 5, хор 3, уд 1, неуд 1</td><td>положительных 90%; «отл» 5 из 9 = 56%</td><td>отлично</td></tr>
-<tr><td>8 чел.: отл 2, хор 3, уд 2, неуд 1</td><td>87,5% (≥80); «отл»+«хор» 5 из 7 = 71%</td><td>хорошо</td></tr>
-<tr><td>8 чел.: отл 1, хор 1, уд 5, неуд 1</td><td>87,5%, но «отл»+«хор» 2 из 7 = 29%</td><td>удовлетворительно</td></tr>
-<tr><td>7 чел.: отл 1, хор 2, уд 2, неуд 2</td><td>5 из 7 = 71% — для «хор» мало</td><td>удовлетворительно</td></tr>
-<tr><td>6 чел.: отл 3, хор 1, неуд 2</td><td>4 из 6 = 67% &lt; 70%</td><td>неудовлетворительно</td></tr></table></div>
 <h3>Образец ответа</h3>
 <div class="doc">Всего 8 человек: «отлично» — 2, «хорошо» — 3, «удовлетворительно» — 2, «неудовлетворительно» — 1. Положительных 7 из 8 (87,5%): меньше 90%, но не менее 80%. «Отлично» и «хорошо» — 5 из 7 положительных (71%), не менее половины. Оценка отделения по предмету — «хорошо».</div>
 </section>
@@ -403,11 +396,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BL=['Основы управления','Боевая и моб. готовность','Гостайна и делопроизводство','Деятельность командира','Служба войск и БВС','Боевая подготовка'];
 function ans(q){
- if(q.type==='text')return `<div class="lb">Вписать</div><b>${esc(q.answer)}</b>`;
- if(q.type==='match')return `<div class="lb">Сопоставить</div><ul>${q.left.map((l,i)=>`<li>${esc(l)} → <b>${esc(q.ans[i])}</b></li>`).join('')}</ul>`;
- if(q.type==='order')return `<div class="lb">Порядок</div><ol>${q.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
- const c=q.opts.filter(o=>o.c);return `<div class="lb">${q.type==='multi'?'Отметить ('+c.length+')':'Выбрать'}</div><ul>${c.map(o=>`<li><b>${esc(o.t)}</b></li>`).join('')}</ul>`}
-function card(q){return `<div class="card"><div class="meta">№ ${q.id} · ${BL[q.block-1]}</div><div class="qq">${esc(q.q)}</div><div class="ans">${ans(q)}</div>${OVR[q.id]?`<div class="note">${esc(OVR[q.id])}</div>`:q.note?`<div class="note">${esc(q.note)}</div>`:''}</div>`}
+ if(q.type==='text')return `<div class="lb">Вписать:</div><div class="tx">${esc(q.answer)}</div>`;
+ if(q.type==='match')return q.left.map((l,k)=>`<div class="mt"><span>${esc(l)}</span><b>${esc(q.ans[k])}</b></div>`).join('');
+ if(q.type==='order')return q.items.map((x,k)=>`<div class="mt"><span>${esc(x)}</span><b>${k+1}</b></div>`).join('');
+ const ic=q.type==='multi'?'cb':'rb';return q.opts.map(o=>`<div class="opt${o.c?' ok':''}"><i class="${ic}"></i><span>${esc(o.t)}</span></div>`).join('')}
+const SUB={single:'Один вариант ответа',multi:'Несколько вариантов ответа',text:'Впишите ответ',match:'Установите соответствие',order:'Установите последовательность'};
+function card(q){return `<div class="card"><div class="meta"><span class="num">${q.id}</span>${BL[q.block-1]}</div><div class="qq">${esc(q.q)}</div><div class="sub">${SUB[q.type]}</div><div class="ans">${ans(q)}</div>${OVR[q.id]?`<div class="note">${esc(OVR[q.id])}</div>`:q.note?`<div class="note">${esc(q.note)}</div>`:''}</div>`}
 const ix=buildIndex(BANK);let blk=0;
 $('blocks').innerHTML=['Все',...BL].map((b,i)=>`<button class="chip" data-b="${i}" aria-pressed="${i===0}">${esc(b)}</button>`).join('');
 $('blocks').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;blk=+b.dataset.b;[...$('blocks').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
@@ -418,7 +412,7 @@ let t;$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,120
 draw();
 $('d2a').textContent='ИСХОДНЫЕ ДАННЫЕ\n'+EX.P2;$('ex2').textContent=EX.M2;$('d3a').textContent='ИСХОДНЫЕ ДАННЫЕ\n'+EX.P3;$('ex3').textContent=EX.M3;
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;try{navigator.clipboard.writeText($(b.dataset.c).textContent).then(()=>b.textContent='Скопировано',()=>b.textContent='Выдели текст вручную')}catch(_){b.textContent='Выдели текст вручную'}});
-const fcard=(q,k)=>card(q).replace('<div class="card">',`<div class="card${k?'':' top'}">`).replace('<div class="meta">',`<div class="meta">${k?'Похожий вопрос':'Скорее всего это он'} · `);
+const fcard=(q,k)=>card(q).replace('<div class="card">',`<div class="card${k?'':' top'}">`).replace('</span>',`</span>${k?'Похожий вопрос':'<b style="color:var(--acc);font-style:normal">Скорее всего это он</b>'} · `);
 function ffind(){const r=search(ix,$('txt').value,3);$('fres').innerHTML=r.length?r.map((x,k)=>fcard(x.q,k)).join(''):'<p>Не нашёл. Проверь текст ниже или впиши пару слов из вопроса.</p>'}
 $('go').onclick=ffind;
 const absu=p=>new URL(p,document.baseURI).href;let tw=null;
@@ -443,6 +437,7 @@ dz.addEventListener('drop',e=>{const f=[...(e.dataTransfer?.files||[])].find(x=>
 function route(){const h=location.hash.slice(1);const fo=h==='foto';const pr=!fo&&(h==='praktika'||/^p[1-9]$/.test(h));
  $('teoriya').style.display=(pr||fo)?'none':'block';$('praktika').style.display=pr?'block':'none';$('foto').style.display=fo?'block':'none';[$('tT'),$('tP'),$('tF')].forEach(a=>a.removeAttribute('aria-current'));
  if(fo){$('tF').setAttribute('aria-current','page');scrollTo(0,0)}else if(pr){$('tP').setAttribute('aria-current','page');if(h!=='praktika'){const s=$(h);if(s)s.scrollIntoView()}else scrollTo(0,0)}else $('tT').setAttribute('aria-current','page')}
+document.querySelectorAll('#praktika table').forEach(tb=>{if(!tb.parentElement.classList.contains('scroll')){const w=document.createElement('div');w.className='scroll';tb.before(w);w.appendChild(tb)}});
 addEventListener('hashchange',route);route();
 }
 </script>
