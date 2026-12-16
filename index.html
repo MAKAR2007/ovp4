@@ -401,7 +401,7 @@ function ans(q){
  if(q.type==='text')return `<div class="lb">Вписать:</div><div class="tx">${esc(q.answer)}</div>`;
  if(q.type==='match')return q.left.map((l,k)=>`<div class="mt"><span>${esc(l)}</span><b>${esc(q.ans[k])}</b></div>`).join('');
  if(q.type==='order')return q.items.map((x,k)=>`<div class="mt"><span>${esc(x)}</span><b>${k+1}</b></div>`).join('');
- const ic=q.type==='multi'?'cb':'rb';return q.opts.map(o=>`<div class="opt${o.c?' ok':''}"><i class="${ic}"></i><span>${esc(o.t)}</span></div>`).join('')}
+ const ic=q.type==='multi'?'cb':'rb';return q.opts.filter(o=>o.c).map(o=>`<div class="opt ok"><i class="${ic}"></i><span>${esc(o.t)}</span></div>`).join('')}
 const SUB={single:'Один вариант ответа',multi:'Несколько вариантов ответа',text:'Впишите ответ',match:'Установите соответствие',order:'Установите последовательность'};
 function card(q){return `<div class="card"><div class="meta"><span class="num">${q.id}</span>${BL[q.block-1]}</div><div class="qq">${esc(q.q)}</div><div class="sub">${SUB[q.type]}</div><div class="ans">${ans(q)}</div>${OVR[q.id]?`<div class="note">${esc(OVR[q.id])}</div>`:q.note?`<div class="note">${esc(q.note)}</div>`:''}</div>`}
 const ix=buildIndex(BANK);let blk=0;
