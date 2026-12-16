@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ОВП-4: ответы и практика</title>
-<meta name="claude:search" content="Справочник к зачёту ОВП-4: все вопросы теста с правильными ответами и мгновенным поиском, плюс разбор девяти практических заданий с правилами, шаблонами и заполненными образцами. Две вкладки: теория и практика. Похож на шпаргалку-поисковик.">
+<meta name="claude:search" content="Справочник к зачёту ОВП-4: все вопросы теста с правильными ответами и мгновенным поиском, разбор девяти практических заданий с образцами и распознавание вопроса по скриншоту. Три вкладки: теория, практика, фото. Похож на шпаргалку-поисковик.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,7 @@ nav.tabs{display:flex;gap:6px;margin-left:auto}
 nav.tabs a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600;min-height:44px;display:flex;align-items:center}
 nav.tabs a[aria-current=page]{background:#fff;color:#0b5d63}
 </style>
-<header><div class="wrap"><h1>ОВП-4</h1><nav class="tabs"><a href="#teoriya" id="tT">Теория</a><a href="#praktika" id="tP">Практика</a></nav></div></header>
+<header><div class="wrap"><h1>ОВП-4</h1><nav class="tabs"><a href="#teoriya" id="tT">Теория</a><a href="#praktika" id="tP">Практика</a><a href="#foto" id="tF">Фото</a></nav></div></header>
 
 <style>
 #teoriya .bar{position:sticky;top:64px;z-index:4;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
@@ -54,9 +54,36 @@ mark{background:light-dark(#fff1a8,#5a4d00);color:inherit;border-radius:2px}
  <div class="bar">
   <input id="q" type="search" placeholder="Пара слов из вопроса или ответа…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по вопросам">
   <div class="row" id="blocks"></div>
-  <div class="row"><span id="cnt"></span><a class="photo" href="foto/">Ответ по фото вопроса</a></div>
+  <div class="row"><span id="cnt"></span><a class="photo" href="#foto">Ответ по фото вопроса</a></div>
  </div>
  <div id="list"></div>
+</main>
+
+<style>
+#foto{display:none;padding-top:14px}
+.drop{display:block;position:relative;border:2px dashed var(--acc);border-radius:14px;padding:26px 16px;text-align:center;background:var(--accbg);cursor:pointer}
+.drop.over{background:var(--soft)}
+.drop b{display:block;font-size:21px;color:var(--acc)}.drop span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.drop kbd{font:600 14px Inter,system-ui,sans-serif;border:1px solid var(--acc);border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--acc)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+#st{font-size:15px;color:var(--mut);min-height:24px;margin-top:10px}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+#prev{max-width:100%;max-height:220px;border-radius:8px;display:none;margin:8px 0}
+#fres .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}#fres .card.top{border:2px solid var(--acc)}
+#txt{width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-size:15px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+#foto h2{font-size:18px;margin:18px 0 4px}
+</style>
+<main id="foto" class="wrap">
+ <label class="drop" id="drop"><b>Вставь скриншот: <kbd>Ctrl</kbd>+<kbd>V</kbd></b><span>или нажми, чтобы выбрать фото, или перетащи картинку сюда. Текст распознаётся прямо в браузере, ничего никуда не отправляется.</span><input id="f" type="file" accept="image/*"></label>
+ <div id="st">Первое распознавание загружает модель (~7 МБ), дальше быстрее.</div>
+ <div class="prog"><i id="pb"></i></div>
+ <img id="prev" alt="Загруженная картинка">
+ <div id="fres"></div>
+ <h2>Распознанный текст</h2>
+ <p style="margin:0 0 6px;color:var(--mut);font-size:14px">Если ответ не тот — поправь пару слов и нажми «Искать».</p>
+ <textarea id="txt" placeholder="Сюда попадёт текст с картинки. Можно вписать слова вручную."></textarea>
+ <p><button class="btn" id="go">Искать</button></p>
 </main>
 
 <style>
@@ -77,7 +104,7 @@ details{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:
 summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
 details>div{padding:0 14px 12px;background:var(--bg)}
 .copy{border:1px solid var(--acc);color:var(--acc);background:var(--bg);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px}
-@media(max-width:600px){#praktika table{font-size:13px}#praktika h2{font-size:24px}header h1{font-size:17px}nav.tabs a{padding:8px 12px}}
+@media(max-width:600px){#praktika table{font-size:13px}#praktika h2{font-size:24px}header h1{font-size:16px}nav.tabs{gap:2px}nav.tabs a{padding:8px 10px;font-size:15px}}
 </style>
 <main id="praktika" class="wrap">
 <div class="pnav">
@@ -391,10 +418,31 @@ let t;$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,120
 draw();
 $('d2a').textContent='ИСХОДНЫЕ ДАННЫЕ\n'+EX.P2;$('ex2').textContent=EX.M2;$('d3a').textContent='ИСХОДНЫЕ ДАННЫЕ\n'+EX.P3;$('ex3').textContent=EX.M3;
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;try{navigator.clipboard.writeText($(b.dataset.c).textContent).then(()=>b.textContent='Скопировано',()=>b.textContent='Выдели текст вручную')}catch(_){b.textContent='Выдели текст вручную'}});
-function route(){const h=location.hash.slice(1);const pr=h==='praktika'||/^p[1-9]$/.test(h);
- $('teoriya').style.display=pr?'none':'block';$('praktika').style.display=pr?'block':'none';
- $('tT').toggleAttribute('aria-current',!pr);$('tP').toggleAttribute('aria-current',pr);
- if(pr){$('tT').removeAttribute('aria-current');$('tP').setAttribute('aria-current','page');if(h!=='praktika'){const s=$(h);if(s)s.scrollIntoView()}else scrollTo(0,0)}else{$('tP').removeAttribute('aria-current');$('tT').setAttribute('aria-current','page')}}
+const fcard=(q,k)=>card(q).replace('<div class="card">',`<div class="card${k?'':' top'}">`).replace('<div class="meta">',`<div class="meta">${k?'Похожий вопрос':'Скорее всего это он'} · `);
+function ffind(){const r=search(ix,$('txt').value,3);$('fres').innerHTML=r.length?r.map((x,k)=>fcard(x.q,k)).join(''):'<p>Не нашёл. Проверь текст ниже или впиши пару слов из вопроса.</p>'}
+$('go').onclick=ffind;
+const absu=p=>new URL(p,document.baseURI).href;let tw=null;
+function loadT(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='foto/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function getW(){if(tw)return tw;await loadT();
+ tw=await Tesseract.createWorker('rus',1,{workerPath:absu('foto/w.js'),workerBlobURL:false,cacheMethod:'none',corePath:absu('foto/core/'),langPath:absu('foto/lang'),gzip:true,
+  logger:m=>{if(m.progress!=null){$('pb').style.width=Math.round(m.progress*100)+'%';$('st').textContent=({'loading tesseract core':'Загружаю распознавание','loading language traineddata':'Загружаю русский язык','initializing api':'Готовлю','recognizing text':'Читаю текст'}[m.status]||m.status)+' — '+Math.round(m.progress*100)+'%'}}});
+ return tw}
+function prep(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,2000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);ok(c)};img.onerror=no;img.src=URL.createObjectURL(file)})}
+let busy=false;
+async function runOCR(file){if(!file||busy)return;busy=true;if(location.hash!=='#foto')location.hash='foto';
+ $('prev').src=URL.createObjectURL(file);$('prev').style.display='block';$('fres').innerHTML='';$('pb').style.width='0';$('st').textContent='Готовлю…';
+ try{const c=await prep(file);const w=await getW();$('st').textContent='Читаю текст…';const r=await w.recognize(c);
+  $('txt').value=r.data.text.replace(/\n+/g,' ').trim();$('pb').style.width='100%';$('st').textContent='Готово.';ffind();$('fres').scrollIntoView({block:'nearest'})}
+ catch(err){$('st').textContent='Не получилось распознать. Впиши пару слов из вопроса ниже и нажми «Искать».';console.error(err)}
+ busy=false}
+$('f').onchange=e=>{runOCR(e.target.files[0]);e.target.value=''};
+document.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(!it)return;e.preventDefault();runOCR(it.getAsFile())});
+const dz=$('drop');['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>{const f=[...(e.dataTransfer?.files||[])].find(x=>x.type.startsWith('image/'));runOCR(f)});
+function route(){const h=location.hash.slice(1);const fo=h==='foto';const pr=!fo&&(h==='praktika'||/^p[1-9]$/.test(h));
+ $('teoriya').style.display=(pr||fo)?'none':'block';$('praktika').style.display=pr?'block':'none';$('foto').style.display=fo?'block':'none';[$('tT'),$('tP'),$('tF')].forEach(a=>a.removeAttribute('aria-current'));
+ if(fo){$('tF').setAttribute('aria-current','page');scrollTo(0,0)}else if(pr){$('tP').setAttribute('aria-current','page');if(h!=='praktika'){const s=$(h);if(s)s.scrollIntoView()}else scrollTo(0,0)}else $('tT').setAttribute('aria-current','page')}
 addEventListener('hashchange',route);route();
 }
 </script>
