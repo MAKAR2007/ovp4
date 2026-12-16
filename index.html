@@ -66,7 +66,7 @@ a.photo{margin-left:auto;background:var(--acc);color:#fff;font-weight:500;text-d
  <div class="bar">
   <input id="q" type="search" placeholder="Пара слов из вопроса или ответа…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по вопросам">
   <div class="row" id="blocks"></div>
-  <div class="row"><span id="cnt"></span><a class="photo" href="#foto">Ответ по фото вопроса</a></div>
+  <div class="row"><span id="cnt"></span></div>
  </div>
  <div id="list"></div>
 </main>
@@ -85,16 +85,16 @@ a.photo{margin-left:auto;background:var(--acc);color:#fff;font-weight:500;text-d
 #txt{width:100%;min-height:90px;border:1px solid #c9ced6;border-radius:4px;padding:10px;background:var(--bg);font-size:15px}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:4px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
 #foto h2{font-size:18px;margin:18px 0 4px}
+.warn{background:var(--warnbg);color:var(--warn);border:1px solid #faebcc;border-radius:4px;padding:10px 14px;margin:12px 0;font-weight:500}
 </style>
 <main id="foto" class="wrap">
- <label class="drop" id="drop"><b>Вставь скриншот: <kbd>Ctrl</kbd>+<kbd>V</kbd></b><span>или нажми, чтобы выбрать фото, или перетащи картинку сюда. Текст распознаётся прямо в браузере, ничего никуда не отправляется.</span><input id="f" type="file" accept="image/*"></label>
- <div id="st">Первое распознавание загружает модель (~7 МБ), дальше быстрее.</div>
+ <label class="drop" id="drop"><b>Вставь скриншот: <kbd>Ctrl</kbd>+<kbd>V</kbd></b><span>или нажми / перетащи картинку сюда</span><input id="f" type="file" accept="image/*"></label>
+ <div id="st"></div>
  <div class="prog"><i id="pb"></i></div>
  <img id="prev" alt="Загруженная картинка">
  <div id="fres"></div>
  <h2>Распознанный текст</h2>
- <p style="margin:0 0 6px;color:var(--mut);font-size:14px">Если ответ не тот — поправь пару слов и нажми «Искать».</p>
- <textarea id="txt" placeholder="Сюда попадёт текст с картинки. Можно вписать слова вручную."></textarea>
+  <textarea id="txt" placeholder="Текст вопроса"></textarea>
  <p><button class="btn" id="go">Искать</button></p>
 </main>
 
@@ -124,7 +124,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </div>
 
 <section id="p1">
-<h2>1. Индивидуальная оценка по БП<small>Даны оценки одного военнослужащего по предметам → одна итоговая оценка.</small></h2>
+<h2>1. Индивидуальная оценка по БП</h2>
 <p class="key">Есть «неуд» → выше «уд» не бывает. Есть «уд» → выше «хор» не бывает.</p>
 <h3>Правило (сверху вниз, первое подошедшее)</h3>
 <table><tr><th>Оценка</th><th>Условие</th></tr>
@@ -139,7 +139,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </section>
 
 <section id="p2">
-<h2>2. Оценка отделения по предмету<small>Даны оценки всех людей по одному предмету → оценка отделения по этому предмету.</small></h2>
+<h2>2. Оценка отделения по предмету</h2>
 <p class="key">Сначала доля положительных от ВСЕХ людей. Потом «отл» и «хор» — среди ПОЛОЖИТЕЛЬНЫХ. Одна «неуд» здесь не мешает «хорошо».</p>
 <h3>Правило</h3>
 <table><tr><th>Оценка</th><th>Положительных от всех</th><th>И среди положительных</th></tr>
@@ -152,7 +152,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </section>
 
 <section id="p3">
-<h2>3. Оценка отделения по БП за полугодие (год)<small>Даны оценки отделения по предметам → общая оценка. Правило то же, что в задании 1.</small></h2>
+<h2>3. Оценка отделения по БП за полугодие (год)</h2>
 <p class="key">Бери строку «итог по предмету» и считай как в задании 1: «неуд» по любому предмету → максимум «уд».</p>
 <h3>Образец ответа</h3>
 <div class="doc">Оценки отделения по предметам за зимний период обучения: «отлично» — 1, «хорошо» — 2, «удовлетворительно» — 1. «Неудовлетворительно» нет. «Отлично» и «хорошо» — 3 из 4 (75%), не менее половины, остальные — «удовлетворительно». Оценка отделения по боевой подготовке — «хорошо».</div>
@@ -166,7 +166,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </section>
 
 <section id="p4">
-<h2>4. Подведение итогов (доклад)<small>Из массива данных разложить факты по пунктам и записать по плану.</small></h2>
+<h2>4. Подведение итогов (доклад)</h2>
 <p class="key">Бывает трёх видов: весь доклад (7 пунктов) · итоги по одному вопросу (6 шагов) · выделены 2 шага — пишешь только их, тезисно.</p>
 <h3>7 пунктов доклада</h3>
 <ol><li>Качество подготовки и результат выполнения основных задач.</li><li>Выполнение задач боевой подготовки и состояние обученности личного состава.</li><li>Состояние ВВСТ (вооружения, военной и специальной техники) и закреплённого имущества.</li><li>Состояние правопорядка, воинской дисциплины и внутреннего порядка.</li><li>Качество несения службы.</li><li>Соблюдение требований безопасности военной службы.</li><li>Итоги выполнения поставленных задач.</li></ol>
@@ -197,7 +197,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </section>
 
 <section id="p5">
-<h2>5. Обосновать метод проведения занятия<small>По цели занятия выбрать метод и одной фразой обосновать.</small></h2>
+<h2>5. Обосновать метод проведения занятия</h2>
 <table><tr><th>Цель занятия</th><th>Метод</th></tr>
 <tr><td>дать новые знания</td><td>устное изложение, объяснение</td></tr>
 <tr><td>углубить понимание (материал уже знаком)</td><td>обсуждение, объяснение</td></tr>
@@ -213,7 +213,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </section>
 
 <section id="p6">
-<h2>6. План проведения занятия<small>Заголовки в бланке напечатаны — заполняешь всё, что меняется.</small></h2>
+<h2>6. План проведения занятия</h2>
 <p class="key">Время: вводная 15 + основная 70 (35 + 35) + заключительная 5 = 90 мин (2 часа). Утверждает прямой начальник того, кто проводит.</p>
 <table><tr><th>Кто проводит</th><th>УТВЕРЖДАЮ</th><th>Подпись внизу</th></tr>
 <tr><td>преподаватель ВУЦ</td><td>Начальник цикла – старший преподаватель</td><td>Преподаватель военного учебного центра</td></tr>
@@ -304,7 +304,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </section>
 
 <section id="p7">
-<h2>7. Вид инструктажа, учёт, кто проводит<small>По ситуации назвать: вид · кто проводит · где отметка.</small></h2>
+<h2>7. Вид инструктажа, учёт, кто проводит</h2>
 <div class="scroll"><table><tr><th>Вид</th><th>Когда</th><th>Кто проводит</th><th>Учёт</th></tr>
 <tr><td>Вводный</td><td>прибыл для дальнейшего прохождения службы; прикомандированный</td><td>заместитель (помощник) командира части, при отсутствии — назначенное приказом лицо</td><td>журнал, прил. № 5</td></tr>
 <tr><td>Первичный</td><td>начало стажировки курсантов; вновь прибывший приступает к обязанностям на рабочем месте</td><td>непосредственный командир, не ниже командира взвода</td><td>журнал, прил. № 7</td></tr>
@@ -323,7 +323,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </section>
 
 <section id="p8">
-<h2>8. Рапорт на поощрение (взыскание)<small>Кому → от кого → дата → РАПОРТ → «Прошу…» → подпись.</small></h2>
+<h2>8. Рапорт на поощрение (взыскание)</h2>
 <p class="key">Кому — дательный падеж («Командиру»). От кого — родительный («командира»).</p>
 <h3>Образец из методички</h3>
 <div class="doc">                                   Командиру в/ч № 334512
@@ -349,7 +349,7 @@ details>div{padding:10px 14px 12px;background:#fff}
 </section>
 
 <section id="p9">
-<h2>9. Мобпотребность, текущий и временный некомплект<small>Три формулы, считаешь по каждому подразделению, итог по части — сумма.</small></h2>
+<h2>9. Мобпотребность, текущий и временный некомплект</h2>
 <div class="doc">МП  = Швв − Шмв − П + У
 ТНК = Шмв − Сп + ВСЛжп + ВДгп
 ВНК = Рво + Учв + Б(≥5 сут) + СОЧ</div>
@@ -363,7 +363,6 @@ details>div{padding:10px 14px 12px;background:#fff}
 ВНК = 2 + 1 + 2 + 1 = 6 (больной со сроком 2 суток не учитывается).
 По части — сложить значения всех подразделений.</div>
 </section>
-<p style="color:var(--mut);font-size:14px;padding:16px 0 40px">Правила — по методичке «Практические задания ОВП-4». Ответы теории — по банку вопросов и результатам экзаменов.</p>
 </main>
 
 <script>
@@ -376,7 +375,7 @@ const STOP=new Set('это как что для или при его она он
 const stems=s=>norm(s).split(' ').filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.length>6?w.slice(0,6):w);
 function qText(q){return [q.q,...(q.opts||[]).map(o=>o.t),q.answer||'',...(q.left||[]),...(q.right||[]),...(q.items||[])].join(' ')}
 function buildIndex(bank){
- const docs=bank.map(q=>{const qs=new Set(stems(q.q)),all=new Set(stems(qText(q)));return{q,qs,all}});
+ const docs=bank.map(q=>{const qs=new Set(stems(q.q)),all=new Set(stems(qText(q))),os=new Set(stems([...(q.opts||[]).map(o=>o.t),...(q.left||[]),...(q.right||[]),...(q.items||[])].join(' ')));qs.forEach(x=>os.delete(x));return{q,qs,all,os}});
  const df={};docs.forEach(d=>d.all.forEach(t=>df[t]=(df[t]||0)+1));
  const N=docs.length,idf=t=>Math.log(1+N/(df[t]||0.5));
  return{docs,idf}}
@@ -387,7 +386,10 @@ function search(ix,query,limit){
  const res=ix.docs.map(d=>{let s=0,h=0;for(const t of qt){const w=ix.idf(t);if(d.all.has(t)){s+=w;h++}if(d.qs.has(t))s+=w*.5}
   // coverage of the item's own question by the query (helps photo matching)
   let c=0;d.qs.forEach(t=>{if(qt.includes(t))c++});const cov=d.qs.size?c/d.qs.size:0;
-  return{q:d.q,score:s/tot+cov*.6,hits:h}}).filter(r=>r.hits>0);
+  // options present in the query (photo of a multiple-choice question) vs. none (a typed or fill-in question)
+  let oc=0;d.os.forEach(x=>{if(qt.includes(x))oc++});const ocov=d.os.size?oc/d.os.size:0;
+  const extra=qt.filter(x=>!d.all.has(x)).length/qt.length;
+  return{q:d.q,score:s/tot+cov*.6+ocov*.5-(d.os.size?0:extra*.4),hits:h}}).filter(r=>r.hits>0);
  res.sort((a,b)=>b.score-a.score);return res.slice(0,limit||200)}
 if(typeof module!=='undefined')module.exports={norm,stems,buildIndex,search};
 
@@ -405,35 +407,61 @@ function card(q){return `<div class="card"><div class="meta"><span class="num">$
 const ix=buildIndex(BANK);let blk=0;
 $('blocks').innerHTML=['Все',...BL].map((b,i)=>`<button class="chip" data-b="${i}" aria-pressed="${i===0}">${esc(b)}</button>`).join('');
 $('blocks').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;blk=+b.dataset.b;[...$('blocks').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
-function draw(){const v=$('q').value.trim();let qs=v?search(ix,v,60).map(r=>r.q):BANK;if(blk)qs=qs.filter(q=>q.block===blk);
- $('cnt').textContent=v?(qs.length?`Найдено: ${qs.length}, лучшие сверху`:'Ничего не найдено — попробуй другие слова'):`Всего вопросов: ${qs.length}`;
+function draw(){const v=$('q').value.trim().slice(0,3000);const num=/^№?\s*(\d{1,3})$/.exec(v);let qs=num?BANK.filter(q=>q.id===+num[1]):v?search(ix,v,60).map(r=>r.q):BANK;if(blk)qs=qs.filter(q=>q.block===blk);
+ $('cnt').textContent=v?(qs.length?`Найдено: ${qs.length}`:'Ничего не найдено'):`Вопросов: ${qs.length}`;
  $('list').innerHTML=qs.map(card).join('')}
 let t;$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,120)});
 draw();
 $('d2a').textContent='ИСХОДНЫЕ ДАННЫЕ\n'+EX.P2;$('ex2').textContent=EX.M2;$('d3a').textContent='ИСХОДНЫЕ ДАННЫЕ\n'+EX.P3;$('ex3').textContent=EX.M3;
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;try{navigator.clipboard.writeText($(b.dataset.c).textContent).then(()=>b.textContent='Скопировано',()=>b.textContent='Выдели текст вручную')}catch(_){b.textContent='Выдели текст вручную'}});
 const fcard=(q,k)=>card(q).replace('<div class="card">',`<div class="card${k?'':' top'}">`).replace('</span>',`</span>${k?'Похожий вопрос':'<b style="color:var(--acc);font-style:normal">Скорее всего это он</b>'} · `);
-function ffind(){const r=search(ix,$('txt').value,3);$('fres').innerHTML=r.length?r.map((x,k)=>fcard(x.q,k)).join(''):'<p>Не нашёл. Проверь текст ниже или впиши пару слов из вопроса.</p>'}
+function ffind(){const r=search(ix,$('txt').value.slice(0,5000),3);$('fres').innerHTML=r.length?(r[0].score<0.6?'<p class="warn">Совпадение неточное — сверь текст вопроса.</p>':'')+r.map((x,k)=>fcard(x.q,k)).join(''):'<p class="warn">Не нашёл. Впиши пару слов вопроса в поле ниже и нажми «Искать».</p>'}
 $('go').onclick=ffind;
 const absu=p=>new URL(p,document.baseURI).href;let tw=null;
-function loadT(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='foto/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function loadT(){if(window.Tesseract)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement('script');s.src='foto/tesseract.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('net'))};document.head.appendChild(s)})}
+const ST={'loading tesseract core':'Загрузка распознавания','initializing tesseract':'Загрузка распознавания','loading language traineddata':'Загрузка русского языка','initializing api':'Подготовка','recognizing text':'Распознавание'};
 async function getW(){if(tw)return tw;await loadT();
- tw=await Tesseract.createWorker('rus',1,{workerPath:absu('foto/w.js'),workerBlobURL:false,cacheMethod:'none',corePath:absu('foto/core/'),langPath:absu('foto/lang'),gzip:true,
-  logger:m=>{if(m.progress!=null){$('pb').style.width=Math.round(m.progress*100)+'%';$('st').textContent=({'loading tesseract core':'Загружаю распознавание','loading language traineddata':'Загружаю русский язык','initializing api':'Готовлю','recognizing text':'Читаю текст'}[m.status]||m.status)+' — '+Math.round(m.progress*100)+'%'}}});
- return tw}
-function prep(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,2000/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);ok(c)};img.onerror=no;img.src=URL.createObjectURL(file)})}
-let busy=false;
-async function runOCR(file){if(!file||busy)return;busy=true;if(location.hash!=='#foto')location.hash='foto';
- $('prev').src=URL.createObjectURL(file);$('prev').style.display='block';$('fres').innerHTML='';$('pb').style.width='0';$('st').textContent='Готовлю…';
- try{const c=await prep(file);const w=await getW();$('st').textContent='Читаю текст…';const r=await w.recognize(c);
-  $('txt').value=r.data.text.replace(/\n+/g,' ').trim();$('pb').style.width='100%';$('st').textContent='Готово.';ffind();$('fres').scrollIntoView({block:'nearest'})}
- catch(err){$('st').textContent='Не получилось распознать. Впиши пару слов из вопроса ниже и нажми «Искать».';console.error(err)}
- busy=false}
-$('f').onchange=e=>{runOCR(e.target.files[0]);e.target.value=''};
-document.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(!it)return;e.preventDefault();runOCR(it.getAsFile())});
+ const w=await Tesseract.createWorker('rus',1,{workerPath:absu('foto/w.js'),workerBlobURL:false,cacheMethod:'none',corePath:absu('foto/core/'),langPath:absu('foto/lang'),gzip:true,
+  logger:m=>{if(m&&m.progress!=null){$('pb').style.width=Math.round(m.progress*100)+'%';$('st').textContent=(ST[m.status]||'Распознавание')+' — '+Math.round(m.progress*100)+'%'}},
+  errorHandler:()=>{}});
+ tw=w;return w}
+function dropW(){if(tw){try{tw.terminate()}catch(_){}}tw=null}
+function decode(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const img=new Image();img.onload=()=>ok({img,u});img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('fmt'))};img.src=u})}
+function toCanvas(img){const W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;if(!W||!H)throw new Error('fmt');
+ let k=Math.min(1,2200/Math.max(W,H));if(Math.max(W,H)<1400)k=Math.min(4,1400/Math.max(W,H));
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+ const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);return c}
+function withTimeout(pr,ms){return Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))])}
+let busy=false,next=null;
+function fail(msg){$('st').textContent=msg;$('pb').style.width='0'}
+async function runOCR(file){
+ if(!file){return}
+ if(location.hash!=='#foto')location.hash='foto';
+ if(busy){next=file;$('st').textContent='Принято, распознаю после текущего…';return}
+ busy=true;
+ try{
+  if(file.type&&!/^image\//.test(file.type)){fail('Это не картинка. Нужен скриншот, PNG или JPG.');return}
+  if(file.size>50*1024*1024){fail('Файл больше 50 МБ. Сделай скриншот вопроса.');return}
+  $('fres').innerHTML='';$('pb').style.width='0';$('st').textContent='Открываю картинку…';
+  let dec;try{dec=await decode(file)}catch(_){fail('Этот формат браузер не открывает (например, HEIC с iPhone). Сделай скриншот или сохрани как JPG.');$('prev').style.display='none';return}
+  $('prev').src=dec.u;$('prev').style.display='block';
+  const c=toCanvas(dec.img);
+  let w;try{w=await withTimeout(getW(),120000)}catch(_){dropW();fail('Не загрузилось распознавание: нет интернета или он медленный. Проверь сеть и вставь картинку ещё раз.');return}
+  $('st').textContent='Распознавание…';
+  let r;try{r=await withTimeout(w.recognize(c),120000)}catch(_){dropW();fail('Распознавание сорвалось. Вставь картинку ещё раз.');return}
+  const text=((r&&r.data&&r.data.text)||'').replace(/\s+/g,' ').trim();
+  $('txt').value=text;$('pb').style.width='100%';
+  if(text.length<8){fail('На картинке не нашёлся текст. Нужен скриншот вопроса с вариантами.');$('fres').innerHTML='';return}
+  $('st').textContent='Готово.';ffind();
+ }catch(e){fail('Не получилось. Вставь картинку ещё раз или впиши слова вопроса ниже.')}
+ finally{busy=false;if(next){const n=next;next=null;runOCR(n)}}}
+$('f').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';runOCR(f)});
+document.addEventListener('paste',e=>{const items=(e.clipboardData&&e.clipboardData.items)?Array.from(e.clipboardData.items):[];const it=items.find(i=>i.kind==='file'&&/^image\//.test(i.type));
+ if(!it)return;const f=it.getAsFile();if(!f)return;e.preventDefault();runOCR(f)});
 const dz=$('drop');['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over')}));
 ['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over')}));
-dz.addEventListener('drop',e=>{const f=[...(e.dataTransfer?.files||[])].find(x=>x.type.startsWith('image/'));runOCR(f)});
+dz.addEventListener('drop',e=>{const fs=(e.dataTransfer&&e.dataTransfer.files)?Array.from(e.dataTransfer.files):[];const f=fs.find(x=>/^image\//.test(x.type))||fs[0];if(f)runOCR(f);else fail('Перетащи файл картинки, а не ссылку.')});
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{if(!dz.contains(e.target)){e.preventDefault();const fs=(e.dataTransfer&&e.dataTransfer.files)?Array.from(e.dataTransfer.files):[];if(fs[0])runOCR(fs[0])}});
 function route(){const h=location.hash.slice(1);const fo=h==='foto';const pr=!fo&&(h==='praktika'||/^p[1-9]$/.test(h));
  $('teoriya').style.display=(pr||fo)?'none':'block';$('praktika').style.display=pr?'block':'none';$('foto').style.display=fo?'block':'none';[$('tT'),$('tP'),$('tF')].forEach(a=>a.removeAttribute('aria-current'));
  if(fo){$('tF').setAttribute('aria-current','page');scrollTo(0,0)}else if(pr){$('tP').setAttribute('aria-current','page');if(h!=='praktika'){const s=$(h);if(s)s.scrollIntoView()}else scrollTo(0,0)}else $('tT').setAttribute('aria-current','page')}
